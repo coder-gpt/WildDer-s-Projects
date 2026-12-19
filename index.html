@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>coder-gpt portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f3f4f8;--panel:#ffffff;--fg:#14172a;--mute:#5d6380;--line:#dcdfeb;--accent:#ff4d1c;--accent2:#6a3cff;--chip:#e9ebf5;
+--display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e1a;--panel:#14172a;--fg:#eef0fb;--mute:#9aa1c2;--line:#262b47;--accent:#ff6a3d;--accent2:#9a7bff;--chip:#1d2140;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0e1a;--panel:#14172a;--fg:#eef0fb;--mute:#9aa1c2;--line:#262b47;--accent:#ff6a3d;--accent2:#9a7bff;--chip:#1d2140;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body)}
+.in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;flex-wrap:wrap}
+.logo{font:700 15px var(--display);letter-spacing:-.02em;text-decoration:none}
+.logo b{color:var(--accent)}
+nav .links{display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{font-size:14px;text-decoration:none;padding:7px 13px;border-radius:99px;color:var(--mute)}
+nav .links a:hover{background:var(--chip);color:var(--fg)}
+.hero{padding-block:56px 40px}
+.hero small{font:500 13px var(--mono);color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(34px,7vw,72px)/1.04 var(--display);letter-spacing:-.04em;margin:14px 0 20px;text-wrap:balance}
+h1 span{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:56ch;color:var(--mute);font-size:19px;margin:0}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.chip{font:500 13px var(--mono);background:var(--chip);padding:7px 13px;border-radius:8px}
+h2.sec{font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:56px 0 20px;display:flex;align-items:center;gap:14px}
+h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:22px}
+.proj:nth-of-type(even) .art{order:2}
+.art{min-height:280px;position:relative;overflow:hidden}
+.txt{padding:34px 32px;display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0}
+.txt h3{font:700 clamp(22px,3.4vw,30px)/1.1 var(--display);letter-spacing:-.03em;margin:0}
+.txt p{margin:0;color:var(--mute)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tags span{font:500 12px var(--mono);border:1px solid var(--line);padding:4px 10px;border-radius:6px;color:var(--mute)}
+.status{font:500 12px var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.chess{background:conic-gradient(var(--accent2) 25%,#2b1c6e 0 50%,var(--accent2) 0 75%,#2b1c6e 0) 0 0/84px 84px}
+.chess i{position:absolute;font-style:normal;font-size:64px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35));line-height:1}
+.vr{background:radial-gradient(circle at 50% 40%,#2b3bff,#0a0c2a 70%);display:grid;place-items:center}
+.vr svg{width:78%;max-width:340px}
+.hero-b{background:linear-gradient(160deg,#ffb020,var(--accent) 55%,#c4122f);display:grid;place-items:center}
+.hero-b svg{width:70%;max-width:300px}
+.rag{background:linear-gradient(#1a1018,#2a0d16)}
+.rag svg{position:absolute;inset:0;width:100%;height:100%}
+.axion{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin-bottom:22px}
+.axion .top{display:flex;gap:22px;align-items:center;padding:34px 32px;background:linear-gradient(120deg,rgba(255,77,28,.14),rgba(106,60,255,.14));flex-wrap:wrap}
+.axion .top img{width:88px;height:88px;border-radius:22px;flex:none}
+.axion h3{font:700 clamp(28px,5vw,44px)/1 var(--display);letter-spacing:-.04em;margin:0 0 6px}
+.axion .top p{margin:0;color:var(--mute);max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line)}
+.cell{background:var(--panel);padding:24px 26px}
+.cell h4{font:700 15px var(--display);letter-spacing:-.02em;margin:0 0 6px}
+.cell p{margin:0;color:var(--mute);font-size:15.5px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;padding:24px 32px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--accent);color:#fff}
+.btn.alt{background:var(--chip);color:var(--fg)}
+.contact{margin:56px 0 0;padding:44px 0 56px;border-top:1px solid var(--line)}
+.contact h2{font:700 clamp(26px,4.4vw,40px)/1.1 var(--display);letter-spacing:-.04em;margin:0 0 12px}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.mail code{font:500 16px var(--mono);background:var(--chip);padding:10px 14px;border-radius:10px;overflow-wrap:anywhere}
+.mail button{font:700 14px var(--body);padding:10px 16px;border-radius:10px;border:0;background:var(--fg);color:var(--bg);cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media(max-width:720px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .art{order:0}.art{min-height:220px}.txt{padding:26px 22px}.axion .top,.btns{padding-inline:22px}}
+</style>
+</head><body>
+<div class="in">
+<nav><a class="logo" href="#top">coder<b>-</b>gpt</a><div class="links"><a href="#games">Roblox games</a><a href="#axion">Axion</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="top">
+<small>Roblox scripter &amp; app developer</small>
+<h1>I build games in <span>Luau</span> and tools in <span>Rust</span>.</h1>
+<p class="lead">Four Roblox games, from free-for-all chess to a ragdoll blood system, and Axion, a 3D modeling app that runs on Android and Windows.</p>
+<div class="facts"><span class="chip">Luau (Lua 5.1)</span><span class="chip">Roblox Studio</span><span class="chip">Rust</span><span class="chip">egui</span><span class="chip">Cloudflare Workers</span></div>
+</header>
+
+<h2 class="sec" id="games">Roblox games</h2>
+
+<article class="proj"><div class="art chess" aria-hidden="true">
+<i style="left:14%;top:14%">&#9814;</i><i style="left:58%;top:10%;color:#fff">&#9819;</i><i style="left:32%;top:46%;color:#111">&#9812;</i><i style="left:70%;top:52%;color:#fff">&#9822;</i><i style="left:10%;top:68%;color:#111">&#9823;</i></div>
+<div class="txt"><span class="status">Roblox game</span><h3>Chess FFA</h3>
+<p>Chess with more than two sides. Everyone plays at once on the same board and the last king standing wins.</p>
+<div class="tags"><span>Free-for-all</span><span>Multiplayer</span><span>Luau</span></div></div></article>
+
+<article class="proj"><div class="art vr" aria-hidden="true">
+<svg viewBox="0 0 320 160" fill="none"><rect x="20" y="30" width="280" height="100" rx="40" fill="#0b0d22" stroke="#7d8bff" stroke-width="5"/><circle cx="105" cy="80" r="28" fill="#1b2160" stroke="#7d8bff" stroke-width="4"/><circle cx="215" cy="80" r="28" fill="#1b2160" stroke="#7d8bff" stroke-width="4"/><path d="M148 80h24" stroke="#7d8bff" stroke-width="5" stroke-linecap="round"/><path d="M20 70C-6 70-6 100 20 100M300 70c26 0 26 30 0 30" stroke="#7d8bff" stroke-width="5" fill="none"/></svg></div>
+<div class="txt"><span class="status">Roblox game</span><h3>VR For All</h3>
+<p>Virtual reality for every player. You do not need a headset to move your head and hands in the world.</p>
+<div class="tags"><span>VR</span><span>Accessibility</span><span>Luau</span></div></div></article>
+
+<article class="proj"><div class="art hero-b" aria-hidden="true">
+<svg viewBox="0 0 200 200"><path d="M100 14l22 52 56-6-36 44 36 44-56-6-22 52-22-52-56 6 36-44-36-44 56 6z" fill="#fff" opacity=".92"/><path d="M62 112l38-58 38 58-38 12z" fill="#c4122f"/></svg></div>
+<div class="txt"><span class="status">Roblox game</span><h3>Hero Battlegrounds</h3>
+<p>A fighting arena where every player picks a hero and brawls. Combos, blocks and special moves decide who is left.</p>
+<div class="tags"><span>PvP</span><span>Combat</span><span>Luau</span></div></div></article>
+
+<article class="proj"><div class="art rag" aria-hidden="true">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g stroke="#e8e0ea" stroke-width="9" stroke-linecap="round" fill="none"><circle cx="200" cy="70" r="20" fill="#e8e0ea"/><path d="M200 92v70M200 110l-44 32M200 110l46 28M200 162l-30 60M200 162l34 54"/></g><g fill="#c4122f"><path d="M160 150c-8 24 10 24 0 0zM248 138c-9 30 12 28 0 0zM176 224c-10 28 12 26 0 0z" opacity=".95"/><circle cx="152" cy="250" r="9"/><circle cx="260" cy="262" r="6"/><circle cx="122" cy="214" r="5"/></g></svg></div>
+<div class="txt"><span class="status">Roblox script</span><h3>Realistic Ragdoll</h3>
+<p>A ragdoll system for Roblox characters with a Lua blood effect script. Hits make bodies fall naturally and bleed.</p>
+<div class="tags"><span>Ragdoll</span><span>Blood effect</span><span>Lua 5.1</span></div></div></article>
+
+<h2 class="sec" id="axion">Featured project</h2>
+<section class="axion">
+<div class="top"><img src="https://coder-gpt.github.io/Axion-/icon.png" alt="Axion logo"><div><h3>Axion&trade;</h3><p>3D modeling, sculpting and animation made to run on a phone. Built in Rust with its own software renderer, so it needs no graphics chip.</p></div></div>
+<div class="grid">
+<div class="cell"><h4>Model and sculpt</h4><p>Primitives, mesh editing, modifiers, sculpting and textures, all touch friendly.</p></div>
+<div class="cell"><h4>Animate and simulate</h4><p>Keyframe animation, physics, particles, and a water simulation with Low, Medium and High quality.</p></div>
+<div class="cell"><h4>Node shaders</h4><p>Build a material from node cards and bake it to a texture.</p></div>
+<div class="cell"><h4>Export</h4><p>Roblox (.rbxmx), OBJ, STL, glTF and project backups.</p></div>
+<div class="cell"><h4>AI control</h4><p>An MCP connection lets an AI assistant build scenes in the app. It runs on a Cloudflare Worker.</p></div>
+<div class="cell"><h4>Live rooms and accounts</h4><p>Work together in a room, sign in with a password or Discord, in 7 languages.</p></div>
+<div class="cell"><h4>Android and Windows</h4><p>Android app with in-app updates, plus a Windows EXE.</p></div>
+<div class="cell"><h4>Community</h4><p>A Discord bot that can start release builds.</p></div>
+</div>
+<div class="btns"><a class="btn" href="https://coder-gpt.github.io/Axion-/" target="_blank" rel="noopener">Visit the Axion site</a><a class="btn alt" href="https://github.com/coder-gpt/Axion-" target="_blank" rel="noopener">View the code</a></div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Want to work together?</h2>
+<p class="lead">Send a message about a game, a script or a tool you want built.</p>
+<div class="mail"><code id="addr">axioncorpofficial@gmail.com</code><button id="copy" type="button">Copy email</button></div>
+</section>
+</div>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+var b=this,t=document.getElementById('addr').textContent;
+function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1600)}
+function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
+try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}
+});
+</script>
+</body></html>
